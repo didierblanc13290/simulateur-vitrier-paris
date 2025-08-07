@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulateur de devis vitrier Paris - Devis en ligne vitrage</title>
+  <meta name="description" content="Obtenez une estimation gratuite pour vos travaux de vitrerie à Paris : simple, double ou triple vitrage. Simulateur rapide & contact vitrier Paris.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f9fa; margin: 0; padding: 0; }
+    .container { max-width: 440px; margin: 40px auto; background: #fff; border-radius: 16px; box-shadow: 0 2px 12px #0001; padding: 28px 24px; }
+    h1 { color: #1d7fa6; font-size: 1.5em; margin-bottom: 18px; }
+    label { display: block; margin-top: 18px; }
+    select, input[type="number"] { width: 100%; padding: 7px; border-radius: 6px; border: 1px solid #b0c4d8; margin-top: 5px; }
+    button { margin-top: 22px; width: 100%; padding: 11px; background: #1d7fa6; color: #fff; border: none; border-radius: 8px; font-size: 1.05em; cursor: pointer; }
+    .result { margin-top: 24px; font-weight: bold; color: #1d7fa6; }
+    .cta { margin: 32px 0 10px 0; padding: 10px; background: #e7f5fe; border-radius: 7px; text-align: center; }
+    .cta a { color: #1d7fa6; font-weight: bold; text-decoration: none; }
+    .seo { font-size: 0.98em; color: #666; margin-top: 18px; }
+    @media (max-width: 540px) { .container { max-width: 96vw; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Simulateur de devis vitrier Paris</h1>
+    <form id="simulateur">
+      <label for="type">Type de vitrage :</label>
+      <select id="type" required>
+        <option value="simple">Simple vitrage</option>
+        <option value="double">Double vitrage</option>
+        <option value="triple">Triple vitrage</option>
+        <option value="securite">Vitrage sécurité / blindé</option>
+      </select>
+
+      <label for="largeur">Largeur (cm) :</label>
+      <input type="number" id="largeur" min="20" max="400" required value="100">
+
+      <label for="hauteur">Hauteur (cm) :</label>
+      <input type="number" id="hauteur" min="20" max="400" required value="100">
+
+      <button type="submit">Calculer mon devis</button>
+    </form>
+    <div class="result" id="resultat"></div>
+
+    <div class="cta">
+      <span>Pour un <strong>devis personnalisé et pose rapide à Paris</strong> :</span><br>
+      <a href="https://vitrier.belmard-batiment.fr/" target="_blank" rel="noopener">Contactez votre vitrier Paris</a>
+    </div>
+    <div class="seo">
+      <em>Ce simulateur gratuit vous permet d’estimer le coût de vos vitrages à Paris. Nos artisans vitriers interviennent dans tous les arrondissements.</em>
+    </div>
+  </div>
+
+  <script>
+    const tarifs = {
+      "simple": 100,   // €/m²
+      "double": 180,
+      "triple": 250,
+      "securite": 320
+    };
+
+    document.getElementById('simulateur').onsubmit = function(e) {
+      e.preventDefault();
+      const type = document.getElementById('type').value;
+      const largeur = Number(document.getElementById('largeur').value) / 100; // en m
+      const hauteur = Number(document.getElementById('hauteur').value) / 100; // en m
+      const surface = (largeur * hauteur).toFixed(2);
+      const prix = Math.round(surface * tarifs[type]);
+      let labelType = document.querySelector(`#type option[value="${type}"]`).textContent;
+
+      document.getElementById('resultat').innerHTML =
+        `Pour ${labelType} de <b>${surface} m²</b> à Paris : <br><span style="font-size:1.3em;color:#099;">${prix} € TTC*</span>`;
+
+    };
+  </script>
+</body>
+</html>
